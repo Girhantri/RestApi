@@ -1,11 +1,12 @@
 package com.girhan.posttest7
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.girhan.posttest7.databinding.ItemBookBinding
+import android.content.Intent
+
 
 class BookAdapter(
     private var list: List<Book>,
@@ -19,11 +20,19 @@ class BookAdapter(
             binding.txtTitle.text = book.title ?: "No Title"
             binding.txtRelease.text = book.releaseDate ?: "Unknown Release Date"
 
-            binding.root.setOnClickListener {
-                onClick(book)
-            }
-        }
+            Glide.with(binding.root.context)
+                .load(book.cover)
+                .placeholder(R.drawable.ic_launcher_background)
+                .error(R.drawable.ic_launcher_foreground)
+                .into(binding.imgPoster)
 
+            binding.root.setOnClickListener {
+                val intent = Intent(binding.root.context, DetailActivity::class.java)
+                intent.putExtra("book", book)     // kirim objek Book
+                binding.root.context.startActivity(intent)
+            }
+
+        }
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -40,4 +49,5 @@ class BookAdapter(
     }
 
     override fun getItemCount(): Int = list.size
+
 }

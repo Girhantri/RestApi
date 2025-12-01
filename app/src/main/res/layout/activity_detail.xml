@@ -1,37 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:padding="16dp">
 
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:layout_margin="24dp">
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- Foto Cover -->
+        <ImageView
+            android:id="@+id/imgDetailCover"
+            android:layout_width="match_parent"
+            android:layout_height="250dp"
+            android:scaleType="centerCrop"
+            android:background="@drawable/rounded_image"
+            android:layout_marginBottom="16dp"/>
 
         <TextView
             android:id="@+id/txtDetailTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textSize="22sp"
             android:textStyle="bold"
-            android:text="Title"/>
+            android:textSize="24sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
 
         <TextView
             android:id="@+id/txtDetailRelease"
+            android:layout_marginTop="4dp"
+            android:textSize="16sp"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Release"
-            android:layout_marginTop="2dp" />
+            android:layout_height="wrap_content"/>
 
         <TextView
             android:id="@+id/txtDetailDesc"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Description"
-            android:layout_marginTop="6dp"/>
+            android:layout_marginTop="12dp"
+            android:textSize="16sp"
+            android:lineSpacingExtra="4dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
 
     </LinearLayout>
 
-</LinearLayout>
+</ScrollView>
